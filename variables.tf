@@ -1,0 +1,46 @@
+variable "project_id" {
+  description = "ID du projet GCP"
+  type        = string
+}
+
+variable "region" {
+  description = "Région GCP pour GKE"
+  type        = string
+  default     = "europe-west9"
+}
+
+variable "cluster_name" {
+  description = "Nom du cluster GKE"
+  type        = string
+  default     = "demo-gke-gitlab"
+}
+
+variable "network" {
+  description = "Nom du VPC à utiliser"
+  type        = string
+  default     = "default"
+}
+
+variable "subnetwork" {
+  description = "Nom du Subnet à utiliser"
+  type        = string
+  default     = "default"
+}
+
+variable "min_node_count" {
+  description = "Nombre minimal de nœuds dans le node pool"
+  type        = number
+  default     = 1
+}
+
+variable "max_node_count" {
+  description = "Nombre maximal de nœuds dans le node pool"
+  type        = number
+  default     = 2
+}
+
+variable "machine_type" {
+  description = "Type de machine pour les nœuds"
+  type        = string
+  default     = "e2-medium"
+}
