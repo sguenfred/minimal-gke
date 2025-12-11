@@ -34,7 +34,7 @@ before_script:
   - terraform --version
 
   # Init Terraform avec backend GCS
-  - terraform init -input=false -reconfigure -backend-config="bucket=$TF_STATE_BUCKET" -backend-config="prefix=$TF_STATE_PREFIX" -backend-config="project=$GCP_PROJECT_ID"
+  - terraform init -input=false -reconfigure -backend-config="bucket=$TF_STATE_BUCKET" -backend-config="prefix=$TF_STATE_PREFIX"
 
 validate:
   stage: validate
