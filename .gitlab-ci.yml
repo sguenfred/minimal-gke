@@ -1,0 +1,14 @@
+image:
+  name: hashicorp/terraform:1.9
+  entrypoint: [""]
+
+stages:
+  - validate
+  - plan
+
+validate:
+  stage: validate
+  script:
+    - terraform --version
+    - terraform init -input=false
+    - terraform validate
