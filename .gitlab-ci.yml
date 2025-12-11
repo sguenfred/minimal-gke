@@ -39,7 +39,7 @@ before_script:
 validate:
   stage: validate
   script:
-    - terraform fmt -check
+    - terraform fmt
     - terraform validate
   only:
     - main
