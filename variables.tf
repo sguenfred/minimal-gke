@@ -44,3 +44,15 @@ variable "machine_type" {
   type        = string
   default     = "e2-micro"
 }
+
+variable "machine_disk_type" {
+  description = "Type de disque des nodes gke"
+  type        = string
+  default     = "pd-ssd"
+}
+
+variable "machine_disk_size" {
+  description = "Taille du disque des nodes gke"
+  type        = string
+  default     = "pd-ssd"
+}

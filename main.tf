@@ -35,6 +35,8 @@ resource "google_container_node_pool" "primary_nodes" {
 
   node_config {
     machine_type = var.machine_type
+    disk_type    = var.machine_disk_type
+    disk_size_gb = var.machine_disk_size
 
     # Scopes larges pour la démo (à affiner en prod)
     oauth_scopes = [
