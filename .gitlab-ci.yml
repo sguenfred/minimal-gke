@@ -52,9 +52,6 @@ create:
     - terraform apply -auto-approve -input=false
   when: manual          # tu cliques pour lancer la création
   allow_failure: false
-  only:
-    - main
-    - master
   # Optionnel : pour s'assurer qu'on a au moins passé "validate"
   needs:
     - validate
