@@ -29,7 +29,7 @@ variables:
 before_script:
   # On écrit la clé JSON dans un fichier
   - echo "$GCP_SERVICE_ACCOUNT_KEY" > "$GOOGLE_APPLICATION_CREDENTIALS"
-  - cat "$GOOGLE_APPLICATION_CREDENTIALS"
+  # - cat "$GOOGLE_APPLICATION_CREDENTIALS"
 
   # (Optionnel) petit check
   - terraform --version
