@@ -41,9 +41,6 @@ validate:
   script:
     - terraform fmt
     - terraform validate
-  only:
-    - main
-    - master
 
 create:
   stage: create
@@ -68,8 +65,5 @@ destroy:
     - terraform destroy -auto-approve -input=false
   when: manual          # tu cliques pour la destruction
   allow_failure: false
-  only:
-    - main
-    - master
   needs:
     - validate
