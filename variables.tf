@@ -6,7 +6,9 @@ variable "project_id" {
 variable "region" {
   description = "Région GCP pour GKE"
   type        = string
-  default     = "europe-west9"
+  # europe-west9 est pas une mauvaise option mais il y as + de machine low cost comme on veut aux states
+  # default     = "europe-west9"
+  default : "us-central1"
 }
 
 variable "cluster_name" {
