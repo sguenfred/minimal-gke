@@ -42,5 +42,5 @@ variable "max_node_count" {
 variable "machine_type" {
   description = "Type de machine pour les nœuds"
   type        = string
-  default     = "e2-medium"
+  default     = "e2-micro"
 }
