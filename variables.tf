@@ -53,6 +53,6 @@ variable "machine_disk_type" {
 
 variable "machine_disk_size" {
   description = "Taille du disque des nodes gke"
-  type        = string
-  default     = "pd-ssd"
+  type        = number
+  default     = 30
 }
