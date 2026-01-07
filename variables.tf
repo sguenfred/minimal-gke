@@ -44,7 +44,7 @@ variable "max_node_count" {
 variable "machine_type" {
   description = "Type de machine pour les nœuds"
   type        = string
-  default     = "e2-micro"
+  default     = "e2-standard"
 }
 
 variable "machine_disk_type" {
@@ -56,5 +56,5 @@ variable "machine_disk_type" {
 variable "machine_disk_size" {
   description = "Taille du disque des nodes gke"
   type        = number
-  default     = 30
+  default     = 50
 }
