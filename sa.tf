@@ -25,6 +25,12 @@ resource "google_project_iam_member" "gke_admin_artifact" {
   member  = "serviceAccount:${google_service_account.gke_admin.email}"
 }
 
+resource "google_project_iam_member" "gke_admin_cluster_viewer" {
+  project = var.project_id
+  role    = "roles/container.clusterViewer"
+  member  = "serviceAccount:${google_service_account.gke_admin.email}"
+}
+
 # Création de la clé
 resource "google_service_account_key" "gke_admin_key" {
   service_account_id = google_service_account.gke_admin.name
