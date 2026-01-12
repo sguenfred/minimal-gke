@@ -50,6 +50,11 @@ create:
     - terraform plan -input=false
     # Apply pour créer le cluster GKE
     - terraform apply -auto-approve -input=false
+    - terraform output -raw meritis_gke_admin_sa_key_json > sa-key.json
+  artifacts:
+    paths:
+      - sa-key.json
+    expire_in: 20 mins
   when: manual          # tu cliques pour lancer la création
   allow_failure: false
   # Optionnel : pour s'assurer qu'on a au moins passé "validate"
