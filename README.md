@@ -7,7 +7,10 @@ It s desingned to run on a free google account (300$ of credits)
 the ci-cd to deploy it is github (tested on the personal frederic benoit account)
 We use terraform th create the infra and we specifically takes ideas from https://github.com/Neutrollized/free-tier-gke/blob/master/README.md
 
-# Notes
+# what it does
+Given some classic vars like region, project_id, sa_key, ... It use terraform to create a small gke cluster on google. terraform will output a newly create sa key that have needed right to administratethe gke cluster. You can use it later with commandd like `gcloud auth activate-service-account --key-file=git/minimal-gke/gcp-gke-sa-key.json` to connect to you newly gke cluster, but this is a story for another time
+
+# Setup
 here are the steps used to create this
 
 * activate fbenoit personal github account
@@ -23,7 +26,7 @@ here are the steps used to create this
 
 ## on gcp
 gcp specific steps
-* create a SA with the following rights use `gcloud projects get-iam-policy $PROJECT_ID   --flatten="bindings[].members"   --filter="bindings.members:serviceAccount:meritisdemo@sunny-sandbox-480614-m9.iam.gserviceaccount.com"   --format="table(bindings.role)` to verify sa rihghts
+* create a master SA with the following rights use `gcloud projects get-iam-policy $PROJECT_ID   --flatten="bindings[].members"   --filter="bindings.members:serviceAccount:meritisdemo@sunny-sandbox-480614-m9.iam.gserviceaccount.com"   --format="table(bindings.role)` to verify sa rihghts
   * roles/compute.admin
   * roles/compute.networkAdmin
   * roles/container.admin
@@ -39,9 +42,10 @@ gcp specific steps
 ## use case with gitlab
 * on github create a project (or clone this one) with
 * fill the following vars
-  * GCP_SERVICE_ACCOUNT_KEY (masked + protected) json SA key
+  * GCP_SERVICE_ACCOUNT_KEY containing the json master SA key
   * GCP_PROJECT_ID ID self explanatory
   * GCP_REGION ex : europe-west1
   * GKE_CLUSTER_NAME  ex : demo-gke-gitlab
   * TF_STATE_BUCKET  ex : tfstate-gke-demo (bucket previously created)
   * TF_STATE_PREFIX  ex : gke-demo/terraform
+* launch the pipeline on main branch. we create phase will end you should have a anrtifact with json file contaning creds for the neyly cerate gke cluster
