@@ -14,17 +14,29 @@ here are the steps used to create this
 * activate fbenoit personal gcloud account
 * activate kubernettes API from https://console.cloud.google.com/apis/library/container.googleapis.com?project=sunny-sandbox-480614-m9
 
+* Find a Linux then
+  * install gcloud command
+  * install terraform command
+  * install git command
+  * install gitlabci-local
+  * configure variables on gitlabci-loca
+
 ## on gcp
 gcp specific steps
-* create a SA with the following rights
-  * roles/container.admin
+* create a SA with the following rights use `gcloud projects get-iam-policy $PROJECT_ID   --flatten="bindings[].members"   --filter="bindings.members:serviceAccount:meritisdemo@sunny-sandbox-480614-m9.iam.gserviceaccount.com"   --format="table(bindings.role)` to verify sa rihghts
+  * roles/compute.admin
   * roles/compute.networkAdmin
+  * roles/container.admin
+  * roles/container.clusterAdmin
+  * roles/iam.serviceAccountAdmin
+  * roles/iam.serviceAccountKeyAdmin
   * roles/iam.serviceAccountUser
-  * roles/storage.admin ou roles/storage.objectAdmin
-* create a key for this SA and get save this json file to add it as GCP_SERVICE_ACCOUNT_KEY later
+  * roles/resourcemanager.projectIamAdmin
+  * roles/storage.admin
+* create a key for this SA and get save this json file to add it as GCP_SERVICE_ACCOUNT_KEY later `export GCP_SERVICE_ACCOUNT_KEY=$(cat gcp-sa-key.json | jq -Rs .)` may be helpfull
 * create the tfstate-gke-demo GCS bucket to store tf file
 
-## on gitlab
+## use case with gitlab
 * on github create a project (or clone this one) with
 * fill the following vars
   * GCP_SERVICE_ACCOUNT_KEY (masked + protected) json SA key
