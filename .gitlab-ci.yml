@@ -4,6 +4,7 @@ image:
 
 stages:
   - validate
+  - plan
   - create
   - destroy
 
@@ -42,19 +43,21 @@ validate:
   script:
     - terraform fmt
     - terraform validate
-
+plan:
+  stage: plan
+  script:
+    - terraform plan -input=false
+  needs:
+    - validate
 create:
   stage: create
   script:
-    # Plan pour voir ce qui va être créé (log dans le job)
-    - terraform plan -input=false
     # Apply pour créer le cluster GKE
     - terraform apply -auto-approve -input=false
-  when: manual          # tu cliques pour lancer la création
+  when: manual          # approuve manuel
   allow_failure: false
-  # Optionnel : pour s'assurer qu'on a au moins passé "validate"
   needs:
-    - validate
+    - plan
 
 destroy:
   stage: destroy
